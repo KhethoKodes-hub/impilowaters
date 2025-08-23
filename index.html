@@ -11,27 +11,33 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;600&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="icon" type="image/png" href="assets/Impilowlogo.png">
 </head>
 <body>
     <!-- Header/Navigation -->
-    <header class="header">
-        <div class="container">
+    <!-- Header with Logo on Left and Navbar on Right -->
+    <header>
+        <div class="container header-container">
             <div class="logo">
-                <span class="logo-icon">💧</span>
-                <h1>IMPILO WATERS</h1>
+                <div class="logo-icon">
+                     <img src="assets/Impilowlogo.png" alt="Logo" width="80" height="80" class="d-inline-block align-text-top">
+
+                </div>
             </div>
-            <nav class="main-nav">
+
+            <div class="mobile-menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+
+            <nav>
                 <ul>
-                    <li><a href="home.html" class="active">Home</a></li>
+                    <li><a href="#" class="active">Home</a></li>
                     <li><a href="about.html">About</a></li>
                     <li><a href="services.html">Services</a></li>
                     <!--<li><a href="gallery.html">Gallery</a></li>-->
                     <li><a href="contact.html">Contact</a></li>
                 </ul>
             </nav>
-            <div class="mobile-menu-toggle">
-                <i class="fas fa-bars"></i>
-            </div>
         </div>
     </header>
 
@@ -303,18 +309,17 @@
     <footer class="footer">
         <div class="container">
             <div class="footer-logo">
-                <span class="logo-icon">💧</span>
-                <h3>IMPILO WATERS</h3>
-                <p>The source of life</p>
+                  <img src="assets/Impilowlogo.png" alt="Logo" width="80" height="80" class="d-inline-block align-text-top">
+
             </div>
             <div class="footer-links">
                 <h4>Quick Links</h4>
                 <ul>
                     <li><a href="#home">Home</a></li>
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#services">Services</a></li>
-                    <li><a href="#gallery">Gallery</a></li>
-                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="contact.html">Contact</a></li>
                 </ul>
             </div>
             <div class="footer-services">

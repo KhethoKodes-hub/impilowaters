@@ -96,84 +96,150 @@
         }
 
         /* Header Styles */
-        .header {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            padding: 20px 0;
-            background: rgba(255, 255, 255, 0.95);
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-            z-index: 1000;
-            transition: all 0.3s ease;
-        }
-
-        .header.scrolled {
+        header {
+            background: linear-gradient(to right, #0066cc 0%, #00ccff 100%);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
             padding: 15px 0;
-            background: rgba(255, 255, 255, 0.98);
-            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
         }
 
-        .logo {
+        .header-container {
             display: flex;
+            justify-content: space-between;
             align-items: center;
-            gap: 10px;
         }
 
-        .logo-icon {
-            font-size: 1.8rem;
-            color: var(--primary-color);
-        }
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
 
-        .logo h1 {
-            font-size: 1.5rem;
-            color: var(--primary-color);
-            margin-bottom: 0;
-        }
+.logo-icon {
+    font-size: 1.8rem;
+    color: var(--primary-color);
+}
 
-        .main-nav ul {
+.logo h1 {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    margin-bottom: 0;
+}
+
+ /* Navigation */
+        nav ul {
             display: flex;
             list-style: none;
-            gap: 30px;
+            gap: 25px;
         }
 
-        .main-nav a {
-            color: var(--black);
+        nav a {
+            color: white;
+            text-decoration: none;
             font-weight: 500;
-            font-size: 1rem;
+            font-size: 1.1rem;
+            padding: 8px 5px;
             position: relative;
+            transition: all 0.3s ease;
         }
-
-        .main-nav a::after {
+ nav a:after {
             content: '';
             position: absolute;
-            bottom: -5px;
+            bottom: 0;
             left: 0;
             width: 0;
-            height: 2px;
-            background: var(--primary-color);
+            height: 3px;
+            background: white;
             transition: width 0.3s ease;
         }
 
-        .main-nav a:hover::after {
+        nav a:hover:after {
             width: 100%;
         }
 
-        .main-nav a.active {
-            color: var(--primary-color);
+        nav a.active {
+            font-weight: 600;
         }
-
-        .main-nav a.active::after {
+nav a.active:after {
             width: 100%;
         }
 
         .mobile-menu-toggle {
             display: none;
+            color: white;
             font-size: 1.5rem;
             cursor: pointer;
-            color: var(--primary-color);
         }
 
+/* Responsive Design */
+        @media (max-width: 900px) {
+            nav ul {
+                gap: 15px;
+            }
+            
+            nav a {
+                font-size: 1rem;
+            }
+        }
+ @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+            
+            .logo {
+                justify-content: center;
+            }
+            
+            nav ul {
+                justify-content: center;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+        }
+
+           @media (max-width: 600px) {
+            .mobile-menu-toggle {
+                display: block;
+                position: absolute;
+                top: 20px;
+                right: 20px;
+            }
+            
+            nav ul {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                text-align: center;
+                padding: 20px 0;
+            }
+            
+            nav ul.show {
+                display: flex;
+            }
+            
+            .header-container {
+                flex-direction: row;
+                justify-content: space-between;
+            }
+             .logo {
+                flex-direction: column;
+                text-align: left;
+            }
+            
+            .logo-text h1 {
+                font-size: 1.5rem;
+            }
+        }
         /* Page Header */
         .page-header {
             height: 300px;
@@ -584,27 +650,32 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="icon" type="image/png" href="assets/Impilowlogo.png">
 </head>
 <body>
-    <!-- Header/Navigation -->
-    <header class="header">
-        <div class="container">
+     <!-- Header/Navigation -->
+   <header>
+        <div class="container header-container">
             <div class="logo">
-                <span class="logo-icon">💧</span>
-                <h1>IMPILO WATERS</h1>
+                <div class="logo-icon">
+                     <img src="assets/Impilowlogo.png" alt="Logo" width="80" height="80" class="d-inline-block align-text-top">
+
+                </div>
             </div>
-            <nav class="main-nav">
+
+            <div class="mobile-menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+
+            <nav>
                 <ul>
-                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html" class="active">Home</a></li>
                     <li><a href="about.html">About</a></li>
-                    <li><a href="services.html" class="active">Services</a></li>
+                    <li><a href="services.html">Services</a></li>
                     <!--<li><a href="gallery.html">Gallery</a></li>-->
                     <li><a href="contact.html">Contact</a></li>
                 </ul>
             </nav>
-            <div class="mobile-menu-toggle">
-                <i class="fas fa-bars"></i>
-            </div>
         </div>
     </header>
 
@@ -762,9 +833,8 @@
     <footer class="footer">
         <div class="container">
             <div class="footer-logo">
-                <span class="logo-icon">💧</span>
-                <h3>IMPILO WATERS</h3>
-                <p>The source of life</p>
+                  <img src="assets/Impilowlogo.png" alt="Logo" width="90" height="90" class="d-inline-block align-text-top">
+
             </div>
             <div class="footer-links">
                 <h4>Quick Links</h4>
@@ -772,7 +842,7 @@
                     <li><a href="index.html">Home</a></li>
                     <li><a href="about.html">About</a></li>
                     <li><a href="services.html">Services</a></li>
-                    <li><a href="gallery.html">Gallery</a></li>
+                    <!--<li><a href="gallery.html">Gallery</a></li>-->
                     <li><a href="contact.html">Contact</a></li>
                 </ul>
             </div>
